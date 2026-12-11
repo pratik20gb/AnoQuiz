@@ -1,10 +1,48 @@
 import java.util.Scanner;
 public class Main{
+    public static void showWelcome(){
+        System.out.println("================");
+        System.out.println("    ANOQUIZ     ");
+        System.out.println("================");
+    }
+    public static void displayQuestion(
+            String question,
+            String a,
+            String b,
+            String c,
+            String d
+    ){
+        System.out.println("\n"+question);
+        System.out.println("A: "+a);
+        System.out.println("B: "+b);
+        System.out.println("C: "+c);
+        System.out.println("D: "+d);
+    }
+    public static int checkAnswer(String answer,String correctAnswer){
+        if(answer.equalsIgnoreCase(correctAnswer)){
+            System.out.println("CORRECT");
+            return 1;
+        }
+        System.out.println("INCORRECT");
+        return 0;
+    }
+    public static String readAnswer(Scanner sc){
+        while(true){
+            System.out.println("Enter your choice(A/B/C/D)");
+            String choice = sc.nextLine().trim().toUpperCase();
+            if(choice.equals("A") || choice.equals("B") || choice.equals("C")|| choice.equals("D")){
+                return choice;
+            }
+            System.out.println("Wrong choice! Try again");
+        }
+    }
     public static void main(String[] args){
+        showWelcome();
+
         Scanner sc  = new Scanner(System.in);
         int score = 0;
 
-        System.out.println("=== AnoQuiz ===");
+
         System.out.println("Enter your name: ");
 
         String name = sc.nextLine().trim();
@@ -15,56 +53,38 @@ public class Main{
         System.out.println("Answer the following questions.");
 
         // Question 1
-        System.out.println("\nQ1. What executes Java bytecode?");
-        System.out.println("A. JDK");
-        System.out.println("B. JVM");
-        System.out.println("C. Java Compiler");
-        System.out.println("D. IDE");
+        displayQuestion(
+                "Q1. What executes Java bytecode?",
+                "JDK",
+                "JVM",
+                "Java Compiler",
+                "IDE"
+        );
 
-        System.out.println("Your answer : " );
-        String answer = sc.nextLine().trim().toUpperCase();
+        String answer = readAnswer(sc);
 
-        if(answer.equals("B")){
-            System.out.println("Correct");
-            score++;
-        }else{
-            System.out.println("Wrong! Correct answer is B");
-        }
-        // Question 2
-        System.out.println("\nQ2. What is the value of x?");
-        System.out.println("int x = 5;");
-        System.out.println("x++;");
-        System.out.println("A. 4");
-        System.out.println("B. 5");
-        System.out.println("C. 6");
-        System.out.println("D. 7");
+        score+=checkAnswer(answer,"B");
 
-        System.out.print("Your answer: ");
-        answer = sc.nextLine().trim().toUpperCase();
+        displayQuestion(
+                "Q2. What is the value of x after int x = 5; x++;?",
+                "4",
+                "5",
+                "6",
+                "7"
+        );
+        String answer2 = readAnswer(sc);
+        score+=checkAnswer(answer2,"C");
 
-        if (answer.equals("C")) {
-            System.out.println("Correct!");
-            score++;
-        } else {
-            System.out.println("Wrong! Correct answer: C");
-        }
+        displayQuestion(
+                "Q3. How do we compare String content?",
+                "equals()",
+                "==",
+                "compare()",
+                "same()"
+        );
+       String answer3 = readAnswer(sc);
+        score+=checkAnswer(answer3,"A");
 
-        // Question 3
-        System.out.println("\nQ3. How do we compare String content?");
-        System.out.println("A. equals()");
-        System.out.println("B. ==");
-        System.out.println("C. compare()");
-        System.out.println("D. same()");
-
-        System.out.print("Your answer: ");
-        answer = sc.nextLine().trim().toUpperCase();
-
-        if (answer.equals("A")) {
-            System.out.println("Correct!");
-            score++;
-        } else {
-            System.out.println("Wrong! Correct answer: A");
-        }
 
 
         // Final result
