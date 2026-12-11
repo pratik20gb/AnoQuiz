@@ -40,8 +40,20 @@ public class Main{
         showWelcome();
 
         Scanner sc  = new Scanner(System.in);
+        String[] questions = {
+                "Q1. What executes Java bytecode?",
+                "Q2. What is the value of x after int x = 5; x++;?",
+                "Q3. How do we compare String content?",
+                "Q4. Java array indexing starts from?"
+        };
+        String[] correctAnswers = {"B", "C", "A", "C"};
+        String[][] options = {
+                {"JDK", "JVM", "Java Compiler", "IDE"},
+                {"4", "5", "6", "7"},
+                {"equals()", "==", "compare()", "same()"},
+                {"1", "-1", "0", "2"}
+        };
         int score = 0;
-
 
         System.out.println("Enter your name: ");
 
@@ -52,47 +64,27 @@ public class Main{
         System.out.println("\nWelcome " + name + "!");
         System.out.println("Answer the following questions.");
 
-        // Question 1
-        displayQuestion(
-                "Q1. What executes Java bytecode?",
-                "JDK",
-                "JVM",
-                "Java Compiler",
-                "IDE"
-        );
+        for (int i = 0; i < questions.length; i++) {
 
-        String answer = readAnswer(sc);
+            displayQuestion(
+                    questions[i],
+                    options[i][0],
+                    options[i][1],
+                    options[i][2],
+                    options[i][3]
+            );
 
-        score+=checkAnswer(answer,"B");
+            String answer = readAnswer(sc);
 
-        displayQuestion(
-                "Q2. What is the value of x after int x = 5; x++;?",
-                "4",
-                "5",
-                "6",
-                "7"
-        );
-        String answer2 = readAnswer(sc);
-        score+=checkAnswer(answer2,"C");
-
-        displayQuestion(
-                "Q3. How do we compare String content?",
-                "equals()",
-                "==",
-                "compare()",
-                "same()"
-        );
-       String answer3 = readAnswer(sc);
-        score+=checkAnswer(answer3,"A");
-
-
+            score += checkAnswer(answer, correctAnswers[i]);
+        }
 
         // Final result
         System.out.println("\n=== GAME OVER ===");
         System.out.println("Player: " + name);
-        System.out.println("Final Score: " + score + "/3");
+        System.out.println("Final Score: " + score + "/" + questions.length);
 
-        if(score == 3){
+        if(score == questions.length){
             System.out.println("Congratulations! Perfect score!");
         }else if(score >= 2){
             System.out.println("Good job");
