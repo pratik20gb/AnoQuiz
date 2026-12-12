@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 public class Main{
     public static void showWelcome(){
@@ -40,24 +41,37 @@ public class Main{
         showWelcome();
 
         Scanner sc  = new Scanner(System.in);
-        String[] questions = {
-                "Q1. What executes Java bytecode?",
-                "Q2. What is the value of x after int x = 5; x++;?",
-                "Q3. How do we compare String content?",
-                "Q4. Java array indexing starts from?"
-        };
-        String[] correctAnswers = {"B", "C", "A", "C"};
-        String[][] options = {
-                {"JDK", "JVM", "Java Compiler", "IDE"},
-                {"4", "5", "6", "7"},
-                {"equals()", "==", "compare()", "same()"},
-                {"1", "-1", "0", "2"}
-        };
-        if(questions.length != options.length ||  questions.length != correctAnswers.length){
-            System.out.println("Error: Quiz data is incomplete!");
-            sc.close();
-            return;
-        }
+
+        Questions q1 = new Questions(
+                "What executes Java Bytecode?",
+                new String[]{"JDK","JVM","Compiler","IDE"},
+                "B");
+
+        Questions q2 = new Questions(
+                "What is the value of x after int x = 5; x++;?",
+                new String[]{"4", "5", "6", "7"},
+                "C"
+        );
+
+        Questions q3 = new Questions(
+                "How do we compare String content?",
+                new String[]{"equals()", "==", "compare()", "same()"},
+                "A"
+        );
+
+        Questions q4 = new Questions(
+                "Java array indexing starts from?",
+                new String[]{"1", "-1", "0", "2"},
+                "C"
+        );
+
+        ArrayList<Questions> questionBank = new ArrayList<>();
+        questionBank.add(q1);
+        questionBank.add(q2);
+        questionBank.add(q3);
+        questionBank.add(q4);
+
+
 
         int score = 0;
 
@@ -70,27 +84,25 @@ public class Main{
         System.out.println("\nWelcome " + name + "!");
         System.out.println("Answer the following questions.");
 
-        for (int i = 0; i < questions.length; i++) {
-
+        for(Questions q : questionBank){
+            String[] options = q.getOptions();
             displayQuestion(
-                    questions[i],
-                    options[i][0],
-                    options[i][1],
-                    options[i][2],
-                    options[i][3]
+                    q.getText(),
+                    options[0],
+                    options[1],
+                    options[2],
+                    options[3]
             );
-
             String answer = readAnswer(sc);
-
-            score += checkAnswer(answer, correctAnswers[i]);
+            score+=checkAnswer(answer,q.getCorrectAnswer());
         }
 
         // Final result
         System.out.println("\n=== GAME OVER ===");
         System.out.println("Player: " + name);
-        System.out.println("Final Score: " + score + "/" + questions.length);
+        System.out.println("Final Score: " + score + "/" + questionBank.size());
 
-        if(score == questions.length){
+        if(score == questionBank.size()){
             System.out.println("Congratulations! Perfect score!");
         }else if(score >= 2){
             System.out.println("Good job");
