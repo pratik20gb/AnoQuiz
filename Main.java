@@ -53,6 +53,12 @@ public class Main{
                 {"equals()", "==", "compare()", "same()"},
                 {"1", "-1", "0", "2"}
         };
+        if(questions.length != options.length ||  questions.length != correctAnswers.length){
+            System.out.println("Error: Quiz data is incomplete!");
+            sc.close();
+            return;
+        }
+
         int score = 0;
 
         System.out.println("Enter your name: ");
