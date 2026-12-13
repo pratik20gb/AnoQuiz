@@ -42,6 +42,7 @@ public class Main{
 
         Scanner sc  = new Scanner(System.in);
 
+
         Questions q1 = new Questions(
                 "What executes Java Bytecode?",
                 new String[]{"JDK","JVM","Compiler","IDE"},
@@ -49,7 +50,7 @@ public class Main{
 
         Questions q2 = new Questions(
                 "What is the value of x after int x = 5; x++;?",
-                new String[]{"4", "5", "6", "7"},
+                new String[]{"4", "5", "6","10"},
                 "C"
         );
 
