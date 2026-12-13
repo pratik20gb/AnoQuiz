@@ -1,5 +1,10 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
+import java.nio.file.StandardOpenOption;
 public class Main{
     public static void showWelcome(){
         System.out.println("================");
@@ -109,6 +114,54 @@ public class Main{
             System.out.println("Good job");
         }else{
             System.out.println("Sorry, you are too tight.");
+        }
+
+        try{
+            Files.writeString(
+                    Path.of("scores.txt"),
+                    name + "," + score + System.lineSeparator(),
+                    StandardOpenOption.APPEND,
+                    StandardOpenOption.CREATE
+
+                    );
+            System.out.println("Score saved!");
+        }catch(IOException e){
+            System.out.println("Could not save score: " + e.getMessage());
+        }
+        try{
+            List<String> scores = Files.readAllLines(
+              Path.of("scores.txt")
+            );
+
+            scores.removeIf(entry->{
+               String[] parts = entry.split(",",-1);
+               if(parts.length !=2 || parts[0].isBlank()  || parts[1].isBlank()){
+                   return true;
+               }
+               try{
+                   Integer.parseInt(parts[1]);
+                   return false;
+               }catch(NumberFormatException e){
+                   return true;
+               }
+            });
+            scores.sort((a,b)->{
+                int scoreA = Integer.parseInt(a.split(",")[1]);
+                int scoreB = Integer.parseInt(b.split(",")[1]);
+                return Integer.compare(scoreB, scoreA);
+            });
+
+
+            for(String entry:scores){
+                String[] parts = entry.split(",");
+                String playerName = parts[0];
+                int savedScore = Integer.parseInt(parts[1]);
+                System.out.println(
+                        playerName + " scored " + savedScore + " points"
+                );
+            }
+        }catch(IOException e){
+            System.out.println("Cannot read scores: " + e.getMessage());
         }
         sc.close();
 

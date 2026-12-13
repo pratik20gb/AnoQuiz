@@ -13,3 +13,6 @@ target/
 # Environment and secrets
 .env
 .env.*
+scores.txt
+AnoQuiz.iml
+practice.java
