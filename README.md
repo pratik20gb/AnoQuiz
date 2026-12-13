@@ -121,9 +121,9 @@ AnoQuiz follows a simple object-oriented design.
 - [x] Dynamic question bank
 - [x] Input validation
 - [x] Score calculation
-- [ ] Persistent leaderboard
-- [ ] Automated tests
-- [ ] Web interface
+- [x] Persistent leaderboard
+- [x] Automated tests
+- [X] Web Server
 
 ## License
 

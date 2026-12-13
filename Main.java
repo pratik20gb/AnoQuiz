@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.nio.file.StandardOpenOption;
+
 public class Main{
     public static void showWelcome(){
         System.out.println("================");
@@ -77,8 +78,6 @@ public class Main{
         questionBank.add(q2);
         questionBank.add(q3);
         questionBank.add(q4);
-
-
 
         int score = 0;
 
@@ -161,6 +160,7 @@ public class Main{
             var ranked = new ArrayList<>(bestScores.entrySet());
             ranked.sort((a,b)->
                     Integer.compare(b.getValue(),a.getValue()));
+
 //            System.out.println(bestScores);
 
 //            List<String> bestRecords = new ArrayList<>();
