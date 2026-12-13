@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 import java.nio.file.Files;
@@ -125,6 +126,7 @@ public class Main{
 
                     );
             System.out.println("Score saved!");
+            System.out.println("---");
         }catch(IOException e){
             System.out.println("Could not save score: " + e.getMessage());
         }
@@ -139,25 +141,43 @@ public class Main{
                    return true;
                }
                try{
-                   Integer.parseInt(parts[1]);
+                   Integer.parseInt(parts[1].trim());
                    return false;
                }catch(NumberFormatException e){
                    return true;
                }
             });
-            scores.sort((a,b)->{
-                int scoreA = Integer.parseInt(a.split(",")[1]);
-                int scoreB = Integer.parseInt(b.split(",")[1]);
-                return Integer.compare(scoreB, scoreA);
-            });
+            HashMap<String,Integer> bestScores = new HashMap<>();
+            for(String entry: scores){
+                String[] parts =entry.split(",",-1);
+                String player =  parts[0].trim();
+                int points =  Integer.parseInt(parts[1].trim());
+                int prevBest = bestScores.getOrDefault(player,-1);
+                if(points>prevBest){
+                    bestScores.put(player,points);
+                }
+            }
 
+            var ranked = new ArrayList<>(bestScores.entrySet());
+            ranked.sort((a,b)->
+                    Integer.compare(b.getValue(),a.getValue()));
+//            System.out.println(bestScores);
 
-            for(String entry:scores){
-                String[] parts = entry.split(",");
-                String playerName = parts[0];
-                int savedScore = Integer.parseInt(parts[1]);
+//            List<String> bestRecords = new ArrayList<>();
+//            for(var entry: ranked){
+//                bestRecords.add(entry.getKey() + "," +  entry.getValue());
+//            }
+//            Files.write(Path.of("scores.txt"),bestRecords);
+
+//            scores.sort((a,b)->{
+//                int scoreA = Integer.parseInt(a.split(",")[1]);
+//                int scoreB = Integer.parseInt(b.split(",")[1]);
+//                return Integer.compare(scoreB, scoreA);
+//            });
+
+            for(var entry:ranked){
                 System.out.println(
-                        playerName + " scored " + savedScore + " points"
+                        entry.getKey() + " scored: " + entry.getValue()
                 );
             }
         }catch(IOException e){
