@@ -135,6 +135,6 @@ No license has been specified yet.
 
 **Built as part of the Anovid project ecosystem.**
 
-[Website](https://anovid.com) · [GitHub](https://github.com/pratik20gb)
+[Portfolio](https://pratikraj.website) · [GitHub](https://github.com/pratik20gb)
 
 </div>
